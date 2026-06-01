@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotSpot — Locais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f1f5f9;--surface:#fff;--surface2:#f8fafc;--border:#e2e8f0;--shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);--shadow-md:0 4px 12px rgba(0,0,0,0.08);--sidebar-bg:#0f172a;--sidebar-t:#94a3b8;--sidebar-hov:rgba(255,255,255,0.06);--sidebar-act:rgba(37,99,235,0.18);--sidebar-act-t:#93c5fd;--accent:#2563eb;--accent-h:#1d4ed8;--accent-light:#eff6ff;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--warn:#d97706;--warn-light:#fef3c7;--purple:#7c3aed;--purple-light:#ede9fe;--teal:#0891b2;--teal-light:#e0f2fe;--text:#1e293b;--muted:#64748b;--muted2:#94a3b8}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--sidebar-bg);display:flex;flex-direction:column;z-index:100}
+    .sidebar-top{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .logo-text{font-size:17px;font-weight:800;color:#f1f5f9;letter-spacing:-0.3px}
+    .logo-text span{color:#60a5fa}
+    .sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+    .nav-label{font-size:10px;font-weight:600;letter-spacing:1.5px;color:rgba(148,163,184,0.6);text-transform:uppercase;margin:0 8px 8px;padding-top:8px}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:all 0.15s;color:var(--sidebar-t);font-size:13.5px;font-weight:500;margin-bottom:2px;text-decoration:none;border:none;background:none;width:100%}
+    .nav-item:hover{background:var(--sidebar-hov);color:#cbd5e1}
+    .nav-item.active{background:var(--sidebar-act);color:var(--sidebar-act-t)}
+    .nav-item .nav-ic{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+    .sidebar-footer{padding:16px 12px;border-top:1px solid rgba(255,255,255,0.06)}
+    .status-pill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(22,163,74,0.1);font-size:12px;font-weight:500;color:#4ade80;margin-bottom:8px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite;flex-shrink:0}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+    .btn-logout{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;border:none;background:rgba(220,38,38,0.08);color:#f87171;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.15s;font-family:'Inter',sans-serif}
+    .btn-logout:hover{background:rgba(220,38,38,0.14)}
+    .main{margin-left:240px;padding:32px 36px;min-height:100vh}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .header-title h1{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+    .header-title p{color:var(--muted);font-size:13px;margin-top:3px}
+    .header-actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:500;cursor:pointer;transition:all 0.15s;border:none;font-family:'Inter',sans-serif}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:var(--accent-h);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,0.3)}
+    .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow)}
+    .btn-ghost:hover{border-color:#94a3b8;background:var(--surface2)}
+    .btn-sm{padding:6px 12px;font-size:12.5px;border-radius:7px}
+    .btn-danger-soft{background:var(--danger-light);color:var(--danger);border:1px solid #fecaca}
+    .btn-danger-soft:hover{background:#fecaca}
+    .btn-warn{background:var(--warn-light);color:var(--warn);border:1px solid #fde68a}
+    .btn-warn:hover{background:#fde68a}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:var(--shadow);transition:transform 0.2s,box-shadow 0.2s}
+    .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .stat-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .stat-icon-pill{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .stat-icon-pill.blue{background:var(--accent-light)}.stat-icon-pill.green{background:var(--success-light)}.stat-icon-pill.purple{background:var(--purple-light)}
+    .stat-value{font-size:28px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+    .stat-label{font-size:12px;color:var(--muted);font-weight:500}
+    .locais-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+    .local-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);transition:transform 0.2s,box-shadow 0.2s}
+    .local-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .local-card.inativo{opacity:0.65}
+    .local-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+    .local-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .local-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+    .badge-ativo{background:var(--success-light);color:var(--success)}
+    .badge-inativo{background:#f1f5f9;color:var(--muted);border:1px solid var(--border)}
+    .local-nome{font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+    .local-desc{font-size:13px;color:var(--muted);margin-bottom:4px}
+    .local-end{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:18px}
+    .local-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+    .local-stat{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center}
+    .local-stat-val{font-size:20px;font-weight:800;color:var(--text)}
+    .local-stat-val.c1{color:var(--accent)}.local-stat-val.c2{color:var(--success)}.local-stat-val.c3{color:var(--danger)}
+    .local-stat-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-top:2px}
+    .local-actions{display:flex;gap:7px;flex-wrap:wrap}
+    .local-url{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 11px;font-size:11px;color:var(--muted);font-family:monospace;word-break:break-all;margin-bottom:13px;cursor:pointer;transition:all 0.15s}
+    .local-url:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+    .local-url-label{font-size:10px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px}
+    .empty-state{text-align:center;padding:80px 20px;color:var(--muted)}
+    .empty-state .icon{font-size:52px;margin-bottom:14px;display:block}
+    .empty-state h3{font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px}
+    .empty-state p{font-size:14px;margin-bottom:24px}
+    .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity 0.2s}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;width:480px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,0.15);transform:translateY(8px);transition:transform 0.2s}
+    .modal-overlay.open .modal{transform:translateY(0)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .modal-header h3{font-size:16px;font-weight:700;color:var(--text)}
+    .modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px;border-radius:6px;line-height:1}
+    .modal-close:hover{background:var(--surface2);color:var(--text)}
+    .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+    .form-group{margin-bottom:16px}
+    .form-label{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+    .form-input{width:100%;padding:10px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s}
+    .form-input:focus{border-color:var(--accent);background:#fff}
+    .form-error{font-size:12px;color:var(--danger);margin-top:5px;display:none}
+    .form-error.show{display:block}
+    .btn-danger{background:var(--danger);color:#fff;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500}
+    .btn-danger:hover{background:#b91c1c}
+    .toast-container{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:13.5px;display:flex;align-items:center;gap:9px;animation:slideIn 0.3s ease;box-shadow:0 8px 24px rgba(0,0,0,0.12);min-width:240px}
+    .toast.sucesso{border-left:3px solid var(--success)}.toast.erro{border-left:3px solid var(--danger)}
+    @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+    @media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:20px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-top"><div class="logo"><div class="logo-icon">📶</div><div class="logo-text">Hot<span>Spot</span></div></div></div>
+  <div class="sidebar-nav">
+    <div class="nav-label">Menu</div>
+    <a class="nav-item" href="/dashboard"><span class="nav-ic">⊞</span> Dashboard</a>
+    <a class="nav-item" href="/dashboard"><span class="nav-ic">👥</span> Clientes</a>
+    <a class="nav-item" href="/dashboard?view=bloqueados"><span class="nav-ic">🔒</span> Bloqueados</a>
+    <a class="nav-item" href="/vouchers"><span class="nav-ic">🎟</span> Vouchers</a>
+    <a class="nav-item" href="/sessoes"><span class="nav-ic">📡</span> Sessões</a>
+    <a class="nav-item active" href="/locais"><span class="nav-ic">📍</span> Locais</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="status-pill"><div class="dot"></div> RADIUS Online</div>
+    <button class="btn-logout" onclick="fazerLogout()"><span>⏏</span> Sair</button>
+  </div>
+</aside>
+<main class="main">
+  <div class="header">
+    <div class="header-title"><h1>Locais</h1><p>Gerencie os pontos de acesso Wi-Fi</p></div>
+    <div class="header-actions"><button class="btn btn-primary" onclick="abrirModalNovo()">+ Novo Local</button></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-pill blue">📍</div></div><div class="stat-value" id="s-locais">—</div><div class="stat-label">Locais cadastrados</div></div>
+    <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-pill purple">👥</div></div><div class="stat-value" id="s-clientes">—</div><div class="stat-label">Total de clientes</div></div>
+    <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-pill green">🟢</div></div><div class="stat-value" id="s-ativos">—</div><div class="stat-label">Online agora</div></div>
+  </div>
+  <div id="locais-grid" class="locais-grid"></div>
+</main>
+<div class="modal-overlay" id="modal-form">
+  <div class="modal">
+    <div class="modal-header"><h3 id="modal-titulo">Novo Local</h3><button class="modal-close" onclick="fecharModal('modal-form')">✕</button></div>
+    <div class="form-group"><label class="form-label">Nome do local *</label><input type="text" id="f-nome" class="form-input" placeholder="Ex: Loja Centro"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input type="text" id="f-desc" class="form-input" placeholder="Ex: Piso térreo, entrada principal"></div>
+    <div class="form-group"><label class="form-label">Endereço</label><input type="text" id="f-end" class="form-input" placeholder="Ex: Rua das Flores, 123 — São Paulo/SP"></div>
+    <div class="form-error" id="f-erro"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="fecharModal('modal-form')">Cancelar</button><button class="btn btn-primary" id="btn-salvar" onclick="salvar()">💾 Salvar</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-excluir">
+  <div class="modal">
+    <div class="modal-header"><h3>Remover Local?</h3><button class="modal-close" onclick="fecharModal('modal-excluir')">✕</button></div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6">O local <strong id="excluir-nome"></strong> será removido permanentemente.<br>Só é possível remover locais sem clientes vinculados.</p>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="fecharModal('modal-excluir')">Cancelar</button><button class="btn-danger" onclick="confirmarExcluir()">🗑 Remover</button></div>
+  </div>
+</div>
+<div class="toast-container" id="toasts"></div>
+<script>
+  const API='http://192.168.88.254:3000';let idAtual=null,modoEdicao=false;
+  async function carregar(){
+    try{const r=await fetch(`${API}/api/admin/locais`);const d=await r.json();const locais=d.locais||[];
+      const totalClientes=locais.reduce((s,l)=>s+(l.total_clientes||0),0);const totalAtivos=locais.reduce((s,l)=>s+(l.ativos||0),0);
+      animarNum('s-locais',locais.length);animarNum('s-clientes',totalClientes);animarNum('s-ativos',totalAtivos);
+      const grid=document.getElementById('locais-grid');
+      if(locais.length===0){grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><span class="icon">📍</span><h3>Nenhum local cadastrado</h3><p>Crie o primeiro local para começar a organizar seus pontos de acesso.</p><button class="btn btn-primary" onclick="abrirModalNovo()">+ Criar Primeiro Local</button></div>`;return}
+      grid.innerHTML=locais.map(l=>{const portalUrl=`${API.replace(':3000','')}/portal?local=${l.id}`;return`<div class="local-card ${l.ativo?'':'inativo'}"><div class="local-header"><div class="local-icon">📍</div><span class="local-badge ${l.ativo?'badge-ativo':'badge-inativo'}">${l.ativo?'● Ativo':'○ Inativo'}</span></div><div class="local-nome">${esc(l.nome)}</div>${l.descricao?`<div class="local-desc">${esc(l.descricao)}</div>`:''} ${l.endereco?`<div class="local-end">📌 ${esc(l.endereco)}</div>`:''}<div class="local-stats"><div class="local-stat"><div class="local-stat-val c1">${l.total_clientes||0}</div><div class="local-stat-label">Clientes</div></div><div class="local-stat"><div class="local-stat-val c2">${l.ativos||0}</div><div class="local-stat-label">Online</div></div><div class="local-stat"><div class="local-stat-val c3">${l.bloqueados||0}</div><div class="local-stat-label">Bloqueados</div></div></div><div class="local-url-label">URL do Portal</div><div class="local-url" onclick="copiarURL('${portalUrl}',this)" title="Clique para copiar">${portalUrl}</div><div class="local-actions"><button class="btn btn-ghost btn-sm" onclick="abrirEditar(${l.id},'${esc(l.nome)}','${esc(l.descricao||'')}','${esc(l.endereco||'')}')">✏ Editar</button><button class="btn btn-warn btn-sm" onclick="toggleAtivo(${l.id},${l.ativo})">${l.ativo?'⏸ Desativar':'▶ Ativar'}</button><button class="btn btn-ghost btn-sm" onclick="verClientes(${l.id})">👥 Clientes</button><button class="btn btn-danger-soft btn-sm" onclick="abrirExcluir(${l.id},'${esc(l.nome)}')">🗑</button></div></div>`}).join('');
+    }catch(e){document.getElementById('locais-grid').innerHTML=`<div class="empty-state" style="grid-column:1/-1"><span class="icon">⚠️</span><p>Erro ao conectar com a API.</p></div>`}
+  }
+  function abrirModalNovo(){modoEdicao=false;idAtual=null;document.getElementById('modal-titulo').textContent='Novo Local';['f-nome','f-desc','f-end'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-erro').classList.remove('show');abrirModal('modal-form')}
+  function abrirEditar(id,nome,desc,end){modoEdicao=true;idAtual=id;document.getElementById('modal-titulo').textContent='Editar Local';document.getElementById('f-nome').value=nome;document.getElementById('f-desc').value=desc;document.getElementById('f-end').value=end;document.getElementById('f-erro').classList.remove('show');abrirModal('modal-form')}
+  async function salvar(){
+    const nome=document.getElementById('f-nome').value.trim();const descricao=document.getElementById('f-desc').value.trim();const endereco=document.getElementById('f-end').value.trim();const erroEl=document.getElementById('f-erro');
+    if(!nome){erroEl.textContent='Nome é obrigatório.';erroEl.classList.add('show');return}
+    const btn=document.getElementById('btn-salvar');btn.disabled=true;btn.textContent='Salvando…';
+    try{const url=modoEdicao?`${API}/api/admin/locais/${idAtual}`:`${API}/api/admin/locais`;const method=modoEdicao?'PUT':'POST';
+      const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,descricao,endereco})});const d=await r.json();
+      if(d.sucesso||d.id){fecharModal('modal-form');toast(modoEdicao?'Local atualizado!':'Local criado!','sucesso');carregar()}else{erroEl.textContent=d.erro||'Erro ao salvar.';erroEl.classList.add('show')}
+    }catch(e){erroEl.textContent='Erro de conexão.';erroEl.classList.add('show')}finally{btn.disabled=false;btn.textContent='💾 Salvar'}
+  }
+  async function toggleAtivo(id,atual){try{const r=await fetch(`${API}/api/admin/locais/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({ativo:atual?0:1,_toggle:true})});const d=await r.json();if(d.sucesso){toast(atual?'Local desativado.':'Local ativado.','sucesso');carregar()}else toast(d.erro||'Erro.','erro')}catch(e){toast('Erro de conexão.','erro')}}
+  function abrirExcluir(id,nome){idAtual=id;document.getElementById('excluir-nome').textContent=nome;abrirModal('modal-excluir')}
+  async function confirmarExcluir(){try{const r=await fetch(`${API}/api/admin/locais/${idAtual}`,{method:'DELETE'});const d=await r.json();if(d.sucesso){fecharModal('modal-excluir');toast('Local removido.','sucesso');carregar()}else toast(d.erro||'Erro.','erro')}catch(e){toast('Erro de conexão.','erro')}}
+  function verClientes(localId){window.location.href=`/dashboard?local=${localId}`}
+  function copiarURL(url,el){navigator.clipboard.writeText(url).then(()=>{const orig=el.textContent;el.textContent='✓ Copiado!';el.style.borderColor='var(--success)';el.style.color='var(--success)';el.style.background='var(--success-light)';setTimeout(()=>{el.textContent=orig;el.style.borderColor='';el.style.color='';el.style.background=''},1800)})}
+  function animarNum(id,alvo){const el=document.getElementById(id);const dur=800,ini=performance.now();function step(now){const t=Math.min((now-ini)/dur,1);el.textContent=Math.round(t*alvo);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+  function abrirModal(id){document.getElementById(id).classList.add('open')}
+  function fecharModal(id){document.getElementById(id).classList.remove('open')}
+  document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')})});
+  function toast(msg,tipo){const el=document.createElement('div');el.className=`toast ${tipo}`;el.innerHTML=`<span>${tipo==='sucesso'?'✅':'❌'}</span> ${msg}`;document.getElementById('toasts').appendChild(el);setTimeout(()=>el.remove(),3500)}
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+  async function fazerLogout(){await fetch(`${API}/api/admin/logout`,{method:'POST'});window.location.href='/login'}
+  carregar();setInterval(carregar,30000);
+</script>
+</body>
+</html>

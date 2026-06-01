@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotSpot — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent:  #2563eb;
+      --accent-h:#1d4ed8;
+      --danger:  #dc2626;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --border:  #e2e8f0;
+      --surface: #ffffff;
+      --bg:      #f1f5f9;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Inter',sans-serif;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+
+    /* Left panel */
+    .left {
+      background:linear-gradient(145deg,#0f172a 0%,#1e3a5f 60%,#1d4ed8 100%);
+      display:flex; flex-direction:column; justify-content:space-between;
+      padding:48px;
+    }
+    .left-logo {
+      display:flex; align-items:center; gap:12px;
+    }
+    .left-logo-icon {
+      width:40px; height:40px; border-radius:10px;
+      background:rgba(255,255,255,0.12);
+      display:flex; align-items:center; justify-content:center; font-size:20px;
+    }
+    .left-logo-text { font-size:18px; font-weight:800; color:#fff; letter-spacing:-0.3px; }
+    .left-logo-text span { color:#93c5fd; }
+    .left-hero { flex:1; display:flex; flex-direction:column; justify-content:center; }
+    .left-hero h2 {
+      font-size:32px; font-weight:800; color:#fff; line-height:1.2;
+      letter-spacing:-0.5px; margin-bottom:16px;
+    }
+    .left-hero p { font-size:15px; color:rgba(148,163,184,0.9); line-height:1.6; max-width:360px; }
+    .left-features { display:flex; flex-direction:column; gap:12px; margin-top:36px; }
+    .feature-item {
+      display:flex; align-items:center; gap:12px;
+      background:rgba(255,255,255,0.06); border-radius:10px; padding:12px 16px;
+    }
+    .feature-icon { font-size:18px; flex-shrink:0; }
+    .feature-text { font-size:13px; color:#cbd5e1; font-weight:500; }
+    .left-footer { font-size:12px; color:rgba(148,163,184,0.6); }
+
+    /* Right panel */
+    .right {
+      background:var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      padding:48px;
+    }
+    .card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:40px;
+      width:100%;
+      max-width:400px;
+      box-shadow:0 4px 24px rgba(0,0,0,0.08);
+      animation:fadeUp 0.35s ease;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+    .card-header { margin-bottom:32px; }
+    .card-header h2 { font-size:22px; font-weight:700; color:var(--text); margin-bottom:6px; }
+    .card-header p  { font-size:14px; color:var(--muted); }
+
+    .form-group { margin-bottom:18px; }
+    .form-label {
+      display:block; font-size:12px; font-weight:600; color:var(--muted);
+      text-transform:uppercase; letter-spacing:0.5px; margin-bottom:7px;
+    }
+    .input-wrap { position:relative; }
+    .form-input {
+      width:100%; padding:12px 14px;
+      background:var(--bg); border:1.5px solid var(--border);
+      border-radius:10px; color:var(--text); font-size:14px;
+      font-family:'Inter',sans-serif; outline:none; transition:border-color 0.2s,background 0.2s;
+    }
+    .form-input:focus { border-color:var(--accent); background:#fff; }
+    .form-input.erro  { border-color:var(--danger); }
+
+    .toggle-pass {
+      position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      background:none; border:none; color:var(--muted); cursor:pointer;
+      font-size:15px; padding:4px; transition:color 0.2s;
+    }
+    .toggle-pass:hover { color:var(--text); }
+
+    .erro-msg {
+      background:#fef2f2; border:1px solid #fecaca;
+      border-radius:9px; padding:11px 14px; font-size:13px; color:var(--danger);
+      margin-bottom:18px; display:none; align-items:center; gap:8px;
+    }
+    .erro-msg.show { display:flex; }
+
+    .btn-login {
+      width:100%; padding:13px; border-radius:10px;
+      background:var(--accent); color:#fff;
+      font-size:14px; font-weight:600; font-family:'Inter',sans-serif;
+      border:none; cursor:pointer; transition:all 0.2s;
+    }
+    .btn-login:hover { background:var(--accent-h); transform:translateY(-1px); box-shadow:0 6px 20px rgba(37,99,235,0.35); }
+    .btn-login:disabled { opacity:0.55; transform:none; cursor:not-allowed; }
+
+    .footer-note {
+      text-align:center; font-size:12px; color:var(--muted); margin-top:22px;
+    }
+
+    @media(max-width:768px) {
+      body { grid-template-columns:1fr; }
+      .left { display:none; }
+      .right { padding:24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Left panel -->
+<div class="left">
+  <div class="left-logo">
+    <div class="left-logo-icon">📶</div>
+    <div class="left-logo-text">Hot<span>Spot</span></div>
+  </div>
+  <div class="left-hero">
+    <h2>Gerencie seu<br>HotSpot Wi-Fi</h2>
+    <p>Painel completo para controle de clientes, vouchers, sessões e múltiplos pontos de acesso.</p>
+    <div class="left-features">
+      <div class="feature-item">
+        <span class="feature-icon">👥</span>
+        <span class="feature-text">Gestão de clientes com LGPD</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎟</span>
+        <span class="feature-text">Vouchers de acesso temporário</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📡</span>
+        <span class="feature-text">Monitoramento de sessões em tempo real</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📍</span>
+        <span class="feature-text">Multi-local com portais independentes</span>
+      </div>
+    </div>
+  </div>
+  <div class="left-footer">HotSpot Manager · Powered by FreeRADIUS + MikroTik</div>
+</div>
+
+<!-- Right panel -->
+<div class="right">
+  <div class="card">
+    <div class="card-header">
+      <h2>Área Administrativa</h2>
+      <p>Faça login para continuar</p>
+    </div>
+
+    <div class="erro-msg" id="erro-msg">
+      <span>⚠️</span> <span id="erro-texto"></span>
+    </div>
+
+    <form onsubmit="fazerLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Usuário</label>
+        <input type="text" id="usuario" class="form-input" placeholder="admin"
+               autocomplete="username" autofocus required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <div class="input-wrap">
+          <input type="password" id="senha" class="form-input" placeholder="••••••••"
+                 autocomplete="current-password" required>
+          <button type="button" class="toggle-pass" onclick="toggleSenha()" id="btn-toggle">👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" id="btn-login">Entrar</button>
+    </form>
+
+    <p class="footer-note">HotSpot Manager · Painel Administrativo</p>
+  </div>
+</div>
+
+<script>
+  const API = 'http://192.168.88.254:3000';
+
+  async function fazerLogin(e) {
+    e.preventDefault();
+    const usuario = document.getElementById('usuario').value.trim();
+    const senha   = document.getElementById('senha').value;
+    const erroEl  = document.getElementById('erro-msg');
+    const erroTxt = document.getElementById('erro-texto');
+    const btn     = document.getElementById('btn-login');
+
+    erroEl.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'Entrando…';
+
+    try {
+      const r = await fetch(`${API}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, senha })
+      });
+      const d = await r.json();
+      if (d.sucesso) {
+        window.location.href = '/dashboard';
+      } else {
+        erroTxt.textContent = d.erro || 'Erro ao fazer login.';
+        erroEl.classList.add('show');
+        document.getElementById('senha').classList.add('erro');
+      }
+    } catch(err) {
+      erroTxt.textContent = 'Erro de conexão com o servidor.';
+      erroEl.classList.add('show');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Entrar';
+    }
+  }
+
+  function toggleSenha() {
+    const input = document.getElementById('senha');
+    const btn   = document.getElementById('btn-toggle');
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  document.getElementById('senha').addEventListener('input', () => {
+    document.getElementById('senha').classList.remove('erro');
+    document.getElementById('erro-msg').classList.remove('show');
+  });
+</script>
+</body>
+</html>
